@@ -1,0 +1,107 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial Black, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #6C6ED9;
+}
+.encabezado {
+    background-color: #BCC3EB;
+    color: black;
+    text-align: center;
+    padding: 20px;
+    border: 2px solid black;
+}
+
+.menu {
+    background-color: #6C6ED9;
+    padding: 15px;
+    border: 2px solid black;
+}
+
+.menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu li {
+    display: inline-block;
+    margin: 0 15px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.seccion {
+    padding: 20px;
+    margin: 20px;
+    border: 2px solid gray;
+    background-color: #F5F5F5;
+    border-radius: 10px;
+}
+
+.seccion2 {
+    padding: 20px;
+    margin: 20px;
+    border: 2px solid gray;
+    border-radius: 10px;
+    background-color: white;
+    color: #6C6ED9;
+}
+
+
+.galeria{
+    width: 90%;
+    margin: auto;
+    text-align: center;
+    padding: 20px;
+}
+
+.galeria h2{
+    color: darkblue;
+    margin-bottom: 20px;
+}
+
+.contenedor-galeria{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.contenedor-galeria img{
+    width: 250px;
+    height: 180px;
+    border-radius: 10px;
+    border: 3px solid navy;
+}
+
+	
+.imagen {
+    text-align: center;
+    margin: 20px 0;
+}
+
+
+.imagen img {
+    width: 300px;
+    border: 3px solid black;
+    border-radius: 10px;
+	
+}
+
+
+.footer {
+    background-color: #BCC3EB;
+    text-align: center;
+    padding: 15px;
+    border: 2px solid black;
+}
+	
