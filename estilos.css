@@ -1,107 +1,531 @@
+/* CONFIGURACIÓN GENERAL */
 * {
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: Arial Black, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fdfbf7;
+    color: #333333;
     margin: 0;
-    padding: 0;
-    color: #6C6ED9;
-}
-.encabezado {
-    background-color: #BCC3EB;
-    color: black;
     text-align: center;
-    padding: 20px;
-    border: 2px solid black;
+    overflow-x: hidden;
 }
 
+/* EFECTOS DE MOVIMIENTO */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flotar {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0px); }
+}
+
+/* BANNER PRINCIPAL CON TAMAÑO ESTABLE */
+.imagen {
+    width: 100%;           /* Ocupa todo el ancho disponible de la pantalla */
+    max-width: 100%;       /* Evita que se pase del límite */
+    height: 330px;         /* Aquí defines el largo (alto) predeterminado que prefieras */
+    overflow: hidden;      /* Corta cualquier exceso para que se vea limpio */
+    background-color: #3b2314; /* Color de fondo por si carga lento */
+}
+
+.imagen img {
+    width: 100%;           /* Hace que la imagen cubra todo el ancho */
+    height: 100%;          /* Fuerza a que respete los 330px de alto que elegiste */
+    object-fit: cover;     /* Recorta la imagen sutilmente para que no se deforme ni se estire */
+    display: block;
+}
+
+.imagen:hover img {
+    transform: scale(1.03);
+}
+
+/* MENÚ CON MOVIMIENTO (DIV) */
 .menu {
-    background-color: #6C6ED9;
-    padding: 15px;
-    border: 2px solid black;
+    background: linear-gradient(90deg, #5c322c, #7D4942, #5c322c);
+    padding: 5px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .menu ul {
     list-style: none;
-    margin: 0;
     padding: 0;
+    margin: 0;
+    text-align: center;
 }
 
 .menu li {
     display: inline-block;
-    margin: 0 15px;
+    margin: 10px 15px;
+    position: relative;
 }
 
 .menu a {
-    color: white;
+    color: #fdfbf7;
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 8px 12px;
+    display: inline-block;
+    transition: color 0.3s ease, transform 0.3s ease;
 }
 
-.seccion {
-    padding: 20px;
-    margin: 20px;
-    border: 2px solid gray;
-    background-color: #F5F5F5;
-    border-radius: 10px;
+/* Línea animada y movimiento en el menú */
+.menu a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 3px;
+    bottom: 0;
+    left: 50%;
+    background-color: #E8C6C3;
+    transition: all 0.3s ease-in-out;
+    transform: translateX(-50%);
+    border-radius: 2px;
 }
 
-.seccion2 {
-    padding: 20px;
-    margin: 20px;
-    border: 2px solid gray;
-    border-radius: 10px;
-    background-color: white;
-    color: #6C6ED9;
+.menu a:hover {
+    color: #E8C6C3;
+    transform: translateY(-3px);
 }
 
+.menu a:hover::after {
+    width: 100%;
+}
 
-.galeria{
-    width: 90%;
-    margin: auto;
+.menu a.activo {
+    color: #E8C6C3;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+}
+
+/* TÍTULOS */
+.h1, .titulo-principal {
     text-align: center;
-    padding: 20px;
+    color: #3b2314;
+    margin-top: 30px;
+    animation: fadeIn 1.3s ease-in-out;
 }
 
-.galeria h2{
-    color: darkblue;
-    margin-bottom: 20px;
+.titulo-principal h1 {
+    font-size: 2.3rem;
+    margin-bottom: 5px;
+    animation: flotar 3.5s ease-in-out infinite;
 }
 
-.contenedor-galeria{
+.subtitulo {
+    color: #7D4942;
+    font-size: 1.1rem;
+    margin-top: 0;
+}
+
+/* CONTENEDOR DE PRODUCTOS */
+.contenedor-flex {
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 1100px;
+}
+
+/* CAJAS DE PRODUCTOS (FOTOS CONTROLADAS) */
+.producto {
+    width: 260px;
+    background-color: white;
+    padding: 20px;
+    margin: 10px;
+    border: 1px solid #e0d5c1;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeIn 1.8s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.producto:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(111, 78, 55, 0.2);
+}
+
+/* ESTO MANTIENE LAS FOTOS DE LOS CAFÉS EN SU TAMAÑO CORRECTO */
+.producto img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.4s ease;
+    display: block;
+}
+
+.producto:hover img {
+    transform: scale(1.05);
+}
+
+.producto h2 {
+    color: #3b2314;
+    font-size: 1.2rem;
+    margin: 15px 0 8px;
+}
+
+.producto p {
+    color: #555;
+    margin: 5px 0 15px;
+}
+
+/* BOTONES CON ANIMACIÓN */
+button {
+    background-color: #6f4e37;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: inherit;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+button:hover {
+    background-color: #533824;
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(111, 78, 55, 0.3);
+}
+
+/* CARRITO */
+.carrito {
+    background-color: white;
+    margin: 30px auto;
+    max-width: 600px;
+    padding: 20px;
+    border: 2px solid #3b2314;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    animation: fadeIn 2s ease-in-out;
+}
+
+.carrito h2 {
+    color: #3b2314;
+}
+
+.carrito ul {
+    list-style: none;
+    padding: 0;
+}
+
+.carrito li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* FOOTER */
+footer {
+    background-color: #3b2314;
+    color: #fdfbf7;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+/* --- ESTILOS PARA HISTORIA (LÍNEA DE TIEMPO) --- */
+.timeline {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.evento {
+    background-color: white;
+    border-left: 6px solid #7D4942;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 0 14px 14px 0;
+    text-align: left;
+    box-shadow: 0 6px 15px rgba(59, 35, 20, 0.08);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+.evento:hover {
+    transform: translateX(12px);
+    box-shadow: 0 12px 24px rgba(111, 78, 55, 0.2);
+}
+
+.evento .anio {
+    display: inline-block;
+    background-color: #7D4942;
+    color: #fdfbf7;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.evento h3 {
+    color: #3b2314;
+    margin: 5px 0 10px;
+}
+
+/* --- ESTILOS PARA INFORMACIÓN (TARJETAS 3D) --- */
+.tarjeta-3d {
+    width: 290px;
+    height: 260px;
+    perspective: 1000px;
+    margin: 10px;
+}
+
+.tarjeta-interna {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.tarjeta-3d:hover .tarjeta-interna {
+    transform: rotateY(180deg);
+}
+
+.cara-frente, .cara-atras {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 20px rgba(59, 35, 20, 0.12);
+}
+
+.cara-frente {
+    background-color: white;
+    border: 2px solid #eadccf;
+    color: #3b2314;
+}
+
+.icono-grande {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    animation: flotar 3s ease-in-out infinite;
+}
+
+.cara-atras {
+    background: linear-gradient(135deg, #6f4e37, #3b2314);
+    color: #fdfbf7;
+    transform: rotateY(180deg);
+}
+
+.caja-destacada {
+    background: linear-gradient(135deg, #f7efe5, #efe0ce);
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 25px 35px;
+    border-radius: 16px;
+    border: 2px dashed #7D4942;
+    color: #3b2314;
+}
+
+/* --- ESTILOS PARA CONTACTO Y TIENDAS --- */
+.contenedor-contacto {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.info-contacto {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.dato-box {
+    background-color: white;
+    padding: 20px;
+    border-radius: 14px;
+    border-left: 5px solid #6f4e37;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    transition: transform 0.3s ease;
+}
+
+.dato-box:hover {
+    transform: translateY(-5px);
+}
+
+.dato-box h3 {
+    margin: 0 0 6px;
+    color: #3b2314;
+    font-size: 1.1rem;
+}
+
+.formulario-contacto {
+    flex: 1.3;
+    min-width: 300px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 22px rgba(59, 35, 20, 0.1);
+    display: flex;
+    flex-direction: column;
     gap: 15px;
+    text-align: left;
 }
 
-.contenedor-galeria img{
-    width: 250px;
-    height: 180px;
-    border-radius: 10px;
-    border: 3px solid navy;
-}
-
-	
-.imagen {
+.formulario-contacto h2 {
+    margin-top: 0;
+    color: #3b2314;
     text-align: center;
-    margin: 20px 0;
 }
 
+.formulario-contacto input,
+.formulario-contacto select,
+.formulario-contacto textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1.5px solid #d8c8b8;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
 
-.imagen img {
+.formulario-contacto input:focus,
+.formulario-contacto select:focus,
+.formulario-contacto textarea:focus {
+    outline: none;
+    border-color: #7D4942;
+    box-shadow: 0 0 8px rgba(125, 73, 66, 0.25);
+}
+
+#mensaje-exito {
+    color: #2e7d32;
+    font-weight: 600;
+    background-color: #e8f5e9;
+    padding: 10px;
+    border-radius: 8px;
+    animation: fadeIn 0.5s ease;
+    text-align: center;
+}
+
+.oculto {
+    display: none;
+}
+
+/* ESTILOS PARA TIENDAS */
+.tarjeta-tienda {
     width: 300px;
-    border: 3px solid black;
-    border-radius: 10px;
-	
+    background-color: white;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1.5px solid #eadccf;
+    box-shadow: 0 8px 20px rgba(59, 35, 20, 0.08);
+    text-align: left;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s;
+    animation: fadeIn 1.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
-
-.footer {
-    background-color: #BCC3EB;
-    text-align: center;
-    padding: 15px;
-    border: 2px solid black;
+.tarjeta-tienda:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: #7D4942;
+    box-shadow: 0 16px 30px rgba(125, 73, 66, 0.25);
 }
-	
+
+.etiqueta-ciudad {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: #E8C6C3;
+    color: #3b2314;
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.tarjeta-tienda h2 {
+    color: #3b2314;
+    margin: 5px 0 12px;
+    font-size: 1.4rem;
+}
+
+.direccion, .horario {
+    font-size: 0.9rem;
+    color: #5c322c;
+    font-weight: 600;
+    margin: 4px 0;
+}
+
+.detalle {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 12px 0 20px;
+    line-height: 1.5;
+}
+
+.banner-experiencia {
+    background: linear-gradient(135deg, #5c322c, #3b2314);
+    color: #fdfbf7;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 35px 25px;
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(59, 35, 20, 0.25);
+    animation: fadeIn 1.6s ease-in-out;
+}
+
+.banner-experiencia h2 {
+    margin-top: 0;
+    color: #E8C6C3;
+}
+
+.boton-enlace {
+    display: inline-block;
+    margin-top: 15px;
+    background-color: #d4a373;
+    color: #3b2314;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 12px 24px;
+    border-radius: 8px;
+    transition: transform 0.25s ease, background-color 0.3s;
+}
+
+.boton-enlace:hover {
+    background-color: #E8C6C3;
+    transform: scale(1.06);
+}
+

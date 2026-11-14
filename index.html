@@ -1,66 +1,95 @@
 <!DOCTYPE html>
- <html lang="es">
-
+<html lang="es">
 <head>
-	
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>  Mi institucion educativa </title>
-	<link rel="stylesheet" href="estilos.css">
-	<!--Enlace al archivo CSS-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JUAN VALDEZ - Café de Colombia</title>
+    <!-- Fuente moderna de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
 </head>
 
 <body>
-	<div class="encabezado">
-		<h1> Institucion Educativa Sagrado Corazón De Jesús </h1>
-		<h2> Es la mejor para grado 8 </h2>
-	</div>
+    <!-- Banner Principal -->
+    <header class="imagen">
+        <img src="imagenes/juan.png" alt="Banner Juan">
+    </header>
+    
+    <!-- Menú con movimiento y submenú -->
+    <div class="menu">
+        <ul> 
+            <li>	<a href="index.html">Inicio</a></li>
+            <li>	<a href="historia.html">Historia</a></li>
+			<li>	<a href="informacion.html">Información</a></li>
+            <li>	<a href="contacto.html">Contacto</a></li>
+			<li>	<a href="tiendas.html">Tiendas</a>	</li>
 
-	<div class="menu">
-		<ul>
-			<li> <a href="inicio.html" > Inicio </a> </li>
-			<li> <a href="nuestrainstitucion.html" > Nuestra Institucion </a> </li>
-			<li> <a href="simbolos.html" > Simbolos </a> </li>
-			<li> <a href="docentes.html" > Docentes </a> </li>
-			<li> <a href="contacto.html" > Contacto </a> </li>
-		</ul>
-	</div>
-
-	<div class="seccion">
-		<h2> Historia</h2>
-		<p>
-		La Institución Educativa Sagrado Corazón de Jesús, conocida también como Salesianas Popayán, es uno de los colegios católicos más tradicionales de la ciudad de Popayán, Cauca. Se caracteriza por ofrecer una educación basada en el Sistema Preventivo de Don Bosco y Santa María Mazzarello, formando estudiantes tanto en el aspecto académico como en el humano y espiritual. 
-La institución nació gracias a la llegada de la Congregación de las Hijas de María Auxiliadora (Salesianas) a Popayán. Desde sus inicios, su principal objetivo fue brindar educación de calidad, especialmente orientada a la formación integral de niñas y jóvenes, aunque con el paso del tiempo ha fortalecido una educación inclusiva y adaptada a las necesidades actuales.
-		</p>
-	</div>
-		
-	<div class="seccion2">
-		<h2> Mision y vision. </h2>
-		<p>
-		La institución busca consolidarse como un colegio de alta calidad académica y pastoral, reconocido por formar líderes con sentido humano, espíritu solidario y capacidad para acceder a la educación superior y aportar positivamente a la sociedad. 
-		La misión de la institución es formar estudiantes con una educación integral que combine conocimientos académicos, valores cristianos, liderazgo y responsabilidad social, preparándolos para ser personas honestas, comprometidas y competentes. La institución busca consolidarse como un colegio de alta calidad académica y pastoral, reconocido por formar líderes con sentido humano, espíritu solidario y capacidad para acceder a la educación superior y aportar positivamente a la sociedad. 
-		</p>
-	</div>
- 
-	<div class="galeria">
-
-    <h2>Galería de Imágenes</h2>
-
-    <div class="contenedor-galeria">
-
-        <img src="imagenes/colegio.jfif"/>
-        <img src="imagenes/compañeros.jfif"/>
+        </ul>
     </div>
+        
+    <div class="titulo-principal">
+        <h1>JUAN VALDEZ</h1>
+        <p class="subtitulo">El auténtico sabor del café colombiano</p>
+    </div>
+    
+    <!-- Contenedor de Productos -->
+    <section id="productos" class="contenedor-flex">
+    
+        <div class="producto">
+            <div class="img-contenedor">
+                <img src="imagenes/cappuccino.png" alt="Café Cappuccino">
+            </div>
+            <h2>Café Cappuccino</h2>
+            <p class="descripcion">Espresso suave con leche vaporizada y espuma cremosa.</p>
+            <p class="precio">$16.500</p>
+            <button onclick="agregar('Café Cappuccino', 16500)">
+                Agregar al carrito
+            </button>
+        </div>
+        
+        <div class="producto">
+            <div class="img-contenedor">
+                <img src="imagenes/café negro.png" alt="Café Negro">
+            </div>
+            <h2>Café Negro</h2>
+            <p class="descripcion">Tinto tradicional preparado con granos seleccionados.</p>
+            <p class="precio">$12.200</p>
+            <button onclick="agregar('Café Negro', 12200)">
+                Agregar al carrito
+            </button>
+        </div>
+            
+        <div class="producto"> 
+            <div class="img-contenedor">
+                <img src="imagenes/espresso.png" alt="Café Espresso">
+            </div>
+            <h2>Café Espresso</h2>
+            <p class="descripcion">Concentrado intenso con aroma profundo y cuerpo firme.</p>
+            <p class="precio">$13.500</p>
+            <button onclick="agregar('Café Espresso', 13500)">
+                Agregar al carrito
+            </button>
+        </div>
+                    
+    </section>      
+    
+    <!-- Carrito de Compras -->
+    <section class="carrito">
+        <h2>🛒 Mi Carrito De Compras</h2>
+        <ul id="lista-carrito"></ul>
+        
+        <h3>Total: $<span id="total">0</span></h3>
+        
+        <button class="btn-vaciar" onclick="vaciarCarrito()">
+            Vaciar carrito
+        </button>
+    </section>      
 
-</div>
-	<div class="imagen">
-		<img src="imagenes/institucion.jfif"/>
-	</div>
-	 
-	<div class="footer">
-		<footer>
-			<p> Pagina elaborada por estudiantes. </p>
-		</footer>
-	</div>
+    <!-- Pie de página (que tenías en CSS pero faltaba aquí) -->
+    <footer id="contacto">
+        <p>© 2026 Juan Valdez Café - Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>

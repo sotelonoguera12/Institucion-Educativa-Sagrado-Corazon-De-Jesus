@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestras Tiendas - JUAN VALDEZ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+	<div class="menu">
+    <ul> 
+        <li><a href="historia.html">Historia</a></li>
+        <li><a href="informacion.html">Información</a></li>
+		<li><a href="index.html">Inicio</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+	</div>
+
+    <header class="imagen">
+        <img src="imagenes/juan.png" alt="Banner Juan">
+    </header>
+
+    <div class="titulo-principal">
+        <h1>NUESTRAS TIENDAS</h1>
+        <p class="subtitulo">Vive la experiencia del mejor café colombiano en cada rincón</p>
+    </div>
+
+    <!-- Tarjetas de Sedes Destacadas -->
+    <section class="contenedor-flex">
+        
+        <div class="tarjeta-tienda">
+            <span class="etiqueta-ciudad">Bogotá</span>
+            <h2>Tienda Zona T</h2>
+            <p class="direccion">📍 Calle 82 # 12-50</p>
+            <p class="horario">🕒 Lun - Dom: 6:30 AM - 10:00 PM</p>
+            <p class="detalle">Espacio ideal para trabajar, disfrutar métodos filtrados y repostería artesanal.</p>
+            <button onclick="reservarSede('Tienda Zona T - Bogotá')">Reservar Mesa ☕</button>
+        </div>
+
+        <div class="tarjeta-tienda">
+            <span class="etiqueta-ciudad">Medellín</span>
+            <h2>Tienda El Poblado</h2>
+            <p class="direccion">📍 Carrera 43A # 1-50</p>
+            <p class="horario">🕒 Lun - Dom: 7:00 AM - 9:30 PM</p>
+            <p class="detalle">Terraza al aire libre rodeada de naturaleza con preparaciones frías y granizados.</p>
+            <button onclick="reservarSede('Tienda El Poblado - Medellín')">Reservar Mesa ☕</button>
+        </div>
+
+        <div class="tarjeta-tienda">
+            <span class="etiqueta-ciudad">Eje Cafetero</span>
+            <h2>Hacienda Armenia</h2>
+            <p class="direccion">📍 Km 4 Vía al Aeropuerto</p>
+            <p class="horario">🕒 Lun - Dom: 7:30 AM - 8:30 PM</p>
+            <p class="detalle">Vive el tour del café desde la semilla hasta la taza con vista a los cafetales.</p>
+            <button onclick="reservarSede('Hacienda Armenia')">Reservar Mesa ☕</button>
+        </div>
+
+    </section>
+
+    <!-- Banner interactivo de experiencia -->
+    <section class="banner-experiencia">
+        <h2>✨ ¿Quieres llevar el aroma de Juan Valdez a tu evento?</h2>
+        <p>Contamos con barras móviles de barismo profesional para reuniones empresariales y celebraciones.</p>
+        <a href="contacto.html" class="boton-enlace">Cotizar Barra de Café</a>
+    </section>
+
+    <footer>
+        <p>© 2026 Juan Valdez Café - Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        function reservarSede(nombreTienda) {
+            alert("¡Excelente elección! Has seleccionado una reserva para: " + nombreTienda + ". Te esperamos con el mejor café.");
+        }
+    </script>
+
+</body>
+</html>

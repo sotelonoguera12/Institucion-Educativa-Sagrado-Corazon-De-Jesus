@@ -1,78 +1,78 @@
 <!DOCTYPE html>
- <html lang="es">
-
+<html lang="es">
 <head>
-	
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>  Mi institucion educativa </title>
-	<link rel="stylesheet" href="estilos.css">
-	<!--Enlace al archivo CSS-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - JUAN VALDEZ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
 </head>
-
 <body>
-	<div class="encabezado">
-		<h1> Institucion Educativa Sagrado Corazón De Jesús </h1>
-		<h2> Es la mejor para grado 8 </h2>
-	</div>
 
 	<div class="menu">
-		<ul>
-			<li> <a href="inicio.html" > Inicio </a> </li>
-			<li> <a href="nuestrainstitucion.html" > Nuestra Institucion </a> </li>
-			<li> <a href="simbolos.html" > Simbolos </a> </li>
-			<li> <a href="docentes.html" > Docentes </a> </li>
-			<li> <a href="contacto.html" > Contacto </a> </li>
-		</ul>
+    <ul> 
+        <li><a href="index.html">Inicio</a></li>
+		<li><a href="informacion.html">Información</a></li>
+        <li><a href="historia.html">Historia</a></li>
+        <li><a href="tiendas.html">Tiendas</a></li>
+    </ul>
 	</div>
 
-	<div class="seccion">
-		<h2> Historia</h2>
-		<p>
-		<ul>
-		<li>	Datos generales
-	<li>	Nombre: Institución Educativa Sagrado Corazón de Jesús. </li>
-	<li>	Ciudad: Popayán, Cauca. 								</li>
-	<li>	Carácter: Privado, de orientación católica. 			</li>
-	<li>	Modalidad: Académica. 									</li>
-	<li>	Congregación: Hijas de María Auxiliadora (Salesianas). 	</li>
-	<li>	Niveles: Preescolar, básica primaria, básica secundaria y media académica.</li>
-En Popayán es considerada una de las instituciones educativas con mayor tradición en la formación de jóvenes, destacándose por combinar la excelencia académica con la educación en valores y el compromiso social. 
-
-		
-		</ul>
-	</p>
-
-	</div>
-	
-	<div class="seccion2">
-			<h2> Mision y vision.</h2>
-		
-La misión de la institución es formar estudiantes con una educación integral que combine conocimientos académicos, valores cristianos, liderazgo y responsabilidad social, preparándolos para ser personas honestas, comprometidas y competentes. 
-
-
-La institución busca consolidarse como un colegio de alta calidad académica y pastoral, reconocido por formar líderes con sentido humano, espíritu solidario y capacidad para acceder a la educación superior y aportar positivamente a la sociedad
-
-	</div>
- 
-	<div class="galeria">
-
-    <h2>Galería de Imágenes</h2>
-
-    <div class="contenedor-galeria">
-
-        <img src="imagenes/colegio.jfif"/>
-        <img src="imagenes/compañeros.jfif"/>
+    <header class="imagen">
+        <img src="imagenes/juan.png" alt="Banner Juan">
+    </header>
+    
+    <div class="titulo-principal">
+        <h1>CONTÁCTANOS</h1>
+        <p class="subtitulo">¿Tienes alguna duda o quieres hacer un pedido especial? Escríbenos</p>
     </div>
-	
-	<div class="imagen">
-		<img src="imagenes/sanagustin.jfif"/>
-	</div>
-	 
-	<div class="footer">
-		<footer>
-			<p> Pagina elaborada por estudiantes. </p>
-		</footer>
-	</div>
+
+    <section class="contenedor-contacto">
+        <!-- Tarjetas de info rápida -->
+        <div class="info-contacto">
+            <div class="dato-box">
+                <h3>📍 Ubicación Principal</h3>
+                <p>Calle 73 # 8-13, Bogotá D.C., Colombia</p>
+            </div>
+            <div class="dato-box">
+                <h3>🕒 Horarios de Atención</h3>
+                <p>Lunes a Domingo: 7:00 AM - 9:00 PM</p>
+            </div>
+            <div class="dato-box">
+                <h3>📞 Línea de Atención</h3>
+                <p>+57 (601) 326 9222</p>
+            </div>
+        </div>
+
+        <!-- Formulario interactivo -->
+        <form class="formulario-contacto" onsubmit="enviarMensaje(event)">
+            <h2>Envíanos un mensaje</h2>
+            <input type="text" placeholder="Tu nombre completo" required>
+            <input type="email" placeholder="Tu correo electrónico" required>
+            <select required>
+                <option value="" disabled selected>Selecciona el motivo...</option>
+                <option value="pedido">Consulta sobre un pedido</option>
+                <option value="eventos">Café para eventos</option>
+                <option value="sugerencia">Felicitaciones o sugerencias</option>
+            </select>
+            <textarea rows="4" placeholder="Escribe tu mensaje aquí..." required></textarea>
+            <button type="submit">Enviar Mensaje ☕</button>
+            <p id="mensaje-exito" class="oculto">¡Gracias! Tu mensaje ha sido enviado con éxito.</p>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 Juan Valdez Café - Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        function enviarMensaje(e) {
+            e.preventDefault();
+            const msg = document.getElementById('mensaje-exito');
+            msg.classList.remove('oculto');
+            e.target.reset();
+        }
+    </script>
+
 </body>
 </html>
